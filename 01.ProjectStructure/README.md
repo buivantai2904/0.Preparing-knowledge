@@ -1,14 +1,15 @@
+# Lesson 01
 # BACKEND
 
 ## các thành phần chính và chức năng của chúng
 
-**-Controller**: Tiếp nhận HTTP Request trả về HTTP Response
-**-Service**: Sử lý logic nghiệp vụ
-**-Repository**: giao tiếp với database
-**-Entity**: Ánh xạ dữ liệu trong database
-**-Dto**: Định nghĩa dữ liệu giữa client và server
-**-Exception**: Định nghĩ lỗi
-**-Config**: Chứa các cấu hình của ứng dụng
+**- Controller**: Tiếp nhận HTTP Request trả về HTTP Response
+**- Service**: Sử lý logic nghiệp vụ
+**- Repository**: giao tiếp với database
+**- Entity**: Ánh xạ dữ liệu trong database
+**- Dto**: Định nghĩa dữ liệu giữa client và server
+**- Exception**: Định nghĩ lỗi
+**- Config**: Chứa các cấu hình của ứng dụng
 
 ### _Chú ý_
 
@@ -41,11 +42,22 @@ flowchart TD
 
 ## các thành phần chính và chức năng của chúng
 
-**-Assets**: Hình ảnh, fonts, tài nguyên
-**-Components**: 	UI Components tái sử dụng
-**-Screens**: Các màn hình của ứng dụng
-**-Services**: Gọi API và xử lý giao tiếp
-**-Hooks**: Custom React Hooks
-**-Types**: TypeScript Interfaces / Types
-**-Constants**: Các giá trị cố định
-**-Utils**: Helper Functions
+**- Assets**: Hình ảnh, fonts, tài nguyên
+**- Components**: 	UI Components tái sử dụng
+**- Screens**: Các màn hình của ứng dụng
+**- Services**: Gọi API và xử lý giao tiếp
+**- Hooks**: Custom React Hooks
+**- Types**: TypeScript Interfaces / Types
+**- Constants**: Các giá trị cố định
+**- Utils**: Helper Functions
+
+# Lesson02
+# Backend
+## Những kiến thức cần nắm chắc:
+- IoC: Nguyên lý chuyển quyền kiểm soát ra bên ngoài class.
+- Spring IoC Container: Thành phần quản lý Bean và Dependency.
+- Spring Bean: Object được Spring quản lý.
+- DI: Kỹ thuật cung cấp Dependency từ bên ngoài.
+- Constructor Injection: Inject Dependency thông qua constructor.
+- @Service: Đánh dấu Service Layer.
+- @Component: Đánh dấu component để Spring quản lý.
