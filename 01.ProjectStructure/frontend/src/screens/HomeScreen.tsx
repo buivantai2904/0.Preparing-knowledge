@@ -1,38 +1,74 @@
-import { View, StyleSheet } from "react-native";
+import { Text, StyleSheet, ScrollView, Pressable } from "react-native";
 import TaskCard from "../components/TaskCard";
+import { tasks } from "../data/tasks";
+import { NativeStackScreenProps } from "@react-navigation/native-stack";
+import { RootStackParamList } from "../navigation/types";
+import { COLORS, FONT_SIZE, SPACING } from "../styles/theme";
 
-const HomeScreen = () => {
+type Props = NativeStackScreenProps<RootStackParamList, "Home">;
+
+const HomeScreen = ({ navigation }: Props) => {
   return (
-    <View style={styles.container}>
-      <TaskCard
-        title="Learn React Native"
-        description="Understand Components and Props."
-        status="In Progress"
-        priority="High"
-      />
-      <TaskCard
-        title="Learn Spring Boot"
-        description="Practice Dependency Injection."
-        status="Pending"
-        priority="Medium"
-      />
-      <TaskCard
-        title="Phần bài tập"
-        description="Phần này phải tự làm."
-        status="Pending"
-        priority="Medium"
-        dueDate="30/12/2026"
-      />
-    </View>
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.heading}>My Tasks</Text>
+
+      <Text style={styles.subtitle}>Manage your learning progress</Text>
+
+      {tasks.map((task) => (
+        <TaskCard
+          key={task.id}
+          title={task.title}
+          description={task.description}
+          priority={task.priority}
+          status={task.status}
+          dueDate={task.dueDate}
+          onPress={() =>
+            navigation.navigate("TaskDetail", {
+              taskId: task.id,
+            })
+          }
+        />
+      ))}
+
+      <Pressable
+        style={styles.button}
+        onPress={() => navigation.navigate("TaskOverview")}
+      >
+        <Text style={styles.textButton}>Open Task Overview</Text>
+      </Pressable>
+    </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: "#F3F4F6",
-    padding: 16,
-    gap: 8,
+    flexGrow: 1,
+    backgroundColor: COLORS.background,
+    padding: SPACING.lg,
+    gap: SPACING.md,
+  },
+  button: {
+    backgroundColor: COLORS.primary,
+    width: "100%",
+    padding: SPACING.md,
+    borderRadius: SPACING.md,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  textButton: {
+    color: COLORS.textPrimary,
+    fontSize: FONT_SIZE.body,
+  },
+  heading: {
+    fontSize: FONT_SIZE.heading,
+    fontWeight: "700",
+    color: COLORS.textPrimary,
+  },
+
+  subtitle: {
+    fontSize: FONT_SIZE.body,
+    color: COLORS.textSecondary,
+    marginBottom: SPACING.sm,
   },
 });
 

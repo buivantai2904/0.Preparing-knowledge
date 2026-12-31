@@ -4,4 +4,5 @@ export interface TaskCardProps {
   status: string;
   priority: string;
   dueDate?: string;
+  onPress : ()=>void;
 }

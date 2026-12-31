@@ -1,5 +1,6 @@
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, Pressable } from "react-native";
 import { TaskCardProps } from "../types/TaskCardProps";
+import { COLORS, FONT_SIZE, SPACING } from "../styles/theme";
 
 const TaskCard = ({
   title,
@@ -7,55 +8,68 @@ const TaskCard = ({
   status,
   priority,
   dueDate,
+  onPress,
 }: TaskCardProps) => {
   return (
-    <View style={styles.card}>
+    <Pressable style={styles.card} onPress={onPress}>
       <View style={styles.header}>
         <Text style={styles.title}>{title}</Text>
-        <Text style={styles.priority}>{priority}</Text>
+        <View style={styles.priorityBadge}>
+          <Text style={styles.priority}>{priority}</Text>
+        </View>
       </View>
       <Text style={styles.description}>{description}</Text>
       <Text style={styles.status}>{status}</Text>
-      <Text style={styles.dueDate}>{dueDate}</Text>
-    </View>
+      {dueDate && <Text style={styles.dueDate}>{dueDate}</Text>}
+    </Pressable>
   );
 };
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#ffffff",
-    padding: 16,
+    backgroundColor: COLORS.surface,
+    padding: SPACING.lg,
     borderRadius: 12,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    gap: SPACING.sm,
   },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    gap: SPACING.sm,
   },
   title: {
-    fontSize: 16,
+    fontSize: FONT_SIZE.subtitle,
     fontWeight: "600",
-    color: "#111827",
+    color: COLORS.textPrimary,
     flex: 1,
   },
+  priorityBadge: {
+    backgroundColor: "#FEE2E2",
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 20,
+  },
   priority: {
-    fontSize: 12,
+    fontSize: FONT_SIZE.caption,
     fontWeight: "600",
-    color: "#DC2626",
+    color: COLORS.danger,
   },
   description: {
-    fontSize: 14,
-    color: "#6B7280",
+    fontSize: FONT_SIZE.body,
+    color: COLORS.textSecondary,
     lineHeight: 20,
   },
   status: {
-    fontSize: 12,
+    fontSize: FONT_SIZE.caption,
     fontWeight: "600",
-    color: "#2563EB",
+    color: COLORS.primary,
   },
   dueDate: {
-    fontSize: 10,
-    color: "#6B7280",
+    fontSize: FONT_SIZE.caption,
+    color: COLORS.textSecondary,
   },
 });
 
