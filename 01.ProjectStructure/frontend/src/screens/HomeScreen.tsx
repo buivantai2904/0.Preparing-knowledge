@@ -36,6 +36,10 @@ const HomeScreen = ({ navigation }: Props) => {
       >
         <Text style={styles.textButton}>Open Task Overview</Text>
       </Pressable>
+
+      <Pressable style={styles.add} onPress={()=> navigation.navigate("CreateTask")}>
+        <Text style={styles.textButton}>+</Text>
+      </Pressable>
     </ScrollView>
   );
 };
@@ -70,6 +74,17 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
     marginBottom: SPACING.sm,
   },
+  add:{
+    position: "absolute",
+    borderRadius:50,
+    bottom: SPACING.lg,
+    left: SPACING.lg,
+    backgroundColor: COLORS.primary,
+    width:40,
+    height:40,
+    justifyContent:"center",
+    alignItems:"center"
+  }
 });
 
 export default HomeScreen;

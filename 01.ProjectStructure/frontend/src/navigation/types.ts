@@ -4,4 +4,5 @@ export type RootStackParamList = {
     taskId: number;
   };
   TaskOverview: undefined;
+  CreateTask: undefined
 };

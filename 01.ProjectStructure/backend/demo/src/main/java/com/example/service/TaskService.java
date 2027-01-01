@@ -5,16 +5,17 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
+import com.example.dto.requests.CreateTaskRequest;
+import com.example.dto.responses.TaskResponse;
 import com.example.entity.TaskEntity;
 
 @Service
 public class TaskService {
     private final List<TaskEntity> tasks = new ArrayList<>();
-
+    private long nextId = 3;
     public TaskService(){
         tasks.add(new TaskEntity(
         1,
@@ -40,17 +41,22 @@ public class TaskService {
         return tasks.stream().filter(e->Objects.equals(e.getId(), id)).findFirst();
     }
 
-    public TaskEntity createTask(TaskEntity task){
-        task.setId((long) tasks.size() + 1);
+    public TaskResponse createTask(CreateTaskRequest request){
+        TaskEntity task = new TaskEntity();
+        task.setId(nextId++);
+        task.setTitle(request.title());
+        task.setDescription(request.description());
+        task.setStatus("TODO");
+        task.setPriority(request.priority());
         tasks.add(task);
-        return task;
+        return new TaskResponse(task.getId(), task.getTitle(), task.getDescription(), task.getStatus(), task.getPriority());
     } 
 
     public List<TaskEntity> getTaskByStatus(String status){
         if(tasks == null || status == null){
             return Collections.emptyList();
         }
-        return tasks.stream().filter(e->status.equalsIgnoreCase(e.getStatus())).collect(Collectors.toList());
+        return tasks.stream().filter(e->status.equalsIgnoreCase(e.getStatus())).toList();
     }
 
     public String getTaskMessage(){

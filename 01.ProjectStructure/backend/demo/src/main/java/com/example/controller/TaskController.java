@@ -10,8 +10,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import com.example.dto.requests.CreateTaskRequest;
+import com.example.dto.responses.TaskResponse;
 import com.example.entity.TaskEntity;
 import com.example.service.TaskService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -45,8 +50,8 @@ public class TaskController {
     }
 
     @PostMapping
-    public ResponseEntity<TaskEntity> createTask(@RequestBody TaskEntity task) {        
-        TaskEntity taskCreate = taskService.createTask(task);
+    public ResponseEntity<TaskResponse> createTask(@RequestBody @Valid CreateTaskRequest request) {        
+        TaskResponse taskCreate = taskService.createTask(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(taskCreate);
     }
 
